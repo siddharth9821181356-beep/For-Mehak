@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From your Sweeta to his Jaanu 🩵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;500&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight: #050d1a;
+  --deep-blue: #0a1628;
+  --navy: #0d1f3c;
+  --dusty-blue: #2a4a7f;
+  --cornflower: #4a7ab5;
+  --periwinkle: #7ba3d4;
+  --baby-blue: #a8c5e8;
+  --cream: #f5efe6;
+  --gold: #c9a84c;
+  --gold-light: #e8cc7a;
+  --white-soft: #f0ece4;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--midnight); color: var(--cream); font-family: "Cormorant Garamond", serif; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--midnight); }
+::-webkit-scrollbar-thumb { background: var(--dusty-blue); border-radius: 2px; }
+
+/* STARS */
+.stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.star { position: absolute; background: white; border-radius: 50%; animation: twinkle ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:0.15;transform:scale(1)} 50%{opacity:0.9;transform:scale(1.6)} }
+
+/* PETALS */
+.petals-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.petal { position: absolute; top: -60px; opacity: 0; animation: petalFall linear infinite; }
+@keyframes petalFall {
+  0% { opacity:0; transform: translateY(-60px) rotate(0deg); }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.2; }
+  100% { opacity:0; transform: translateY(110vh) rotate(540deg) translateX(60px); }
+}
+
+/* ANNI TOGGLE */
+.anni-toggle {
+  position: fixed; top: 20px; right: 20px; z-index: 9999;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(10,22,40,0.9); border: 1px solid rgba(74,122,181,0.35);
+  padding: 8px 16px; border-radius: 30px; cursor: pointer;
+  backdrop-filter: blur(12px); font-family: "Cinzel", serif;
+  font-size: 0.65rem; letter-spacing: 0.12em; color: var(--baby-blue);
+  transition: all 0.3s;
+}
+.anni-toggle:hover { border-color: var(--gold); color: var(--gold); }
+.toggle-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); transition: all 0.3s; }
+.anni-toggle.off .toggle-dot { background: var(--dusty-blue); box-shadow: none; }
+.anni-toggle.off { opacity: 0.55; }
+
+/* OPENING */
+#opening {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--midnight); transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+#opening.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.name-reveal {
+  font-family: "Petit Formal Script", cursive;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  color: var(--baby-blue);
+  text-shadow: 0 0 50px rgba(168,197,232,0.5), 0 0 100px rgba(74,122,181,0.25);
+  opacity: 0; animation: nameBloom 2.5s ease forwards 0.5s;
+}
+@keyframes nameBloom {
+  0% { opacity:0; transform: scale(0.85) translateY(25px); filter: blur(12px); }
+  100% { opacity:1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+.open-hint {
+  margin-top: 1.5rem; font-family: "IM Fell English", serif; font-style: italic;
+  font-size: 0.9rem; color: var(--periwinkle); letter-spacing: 0.18em;
+  opacity: 0; animation: fadeUp 1s ease forwards 2.8s;
+}
+.enter-btn {
+  margin-top: 2.5rem; padding: 13px 44px; background: transparent;
+  border: 1px solid var(--cornflower); color: var(--baby-blue);
+  font-family: "Cinzel", serif; font-size: 0.75rem; letter-spacing: 0.22em;
+  cursor: pointer; opacity: 0; animation: fadeUp 1s ease forwards 3.4s;
+  transition: all 0.4s; position: relative; overflow: hidden;
+}
+.enter-btn::before { content:""; position:absolute; inset:0; background:rgba(74,122,181,0.12); opacity:0; transition:0.3s; }
+.enter-btn:hover::before { opacity:1; }
+.enter-btn:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 25px rgba(201,168,76,0.25); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
+
+/* MAIN */
+#main-site { position: relative; z-index: 2; opacity: 0; transition: opacity 1.5s ease; }
+#main-site.visible { opacity: 1; }
+
+/* NAV */
+nav {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 500; display: flex; gap: 2px; flex-wrap: wrap; justify-content: center;
+  background: rgba(5,13,26,0.88); border: 1px solid rgba(74,122,181,0.18);
+  padding: 6px 10px; border-radius: 40px; backdrop-filter: blur(18px);
+  opacity: 0; transition: opacity 0.6s; max-width: 95vw;
+}
+nav.visible { opacity: 1; }
+.nav-link {
+  font-family: "Cinzel", serif; font-size: 0.52rem; letter-spacing: 0.14em;
+  color: var(--periwinkle); text-decoration: none; padding: 5px 10px;
+  border-radius: 20px; transition: all 0.3s; text-transform: uppercase;
+}
+.nav-link:hover { background: rgba(74,122,181,0.18); color: var(--baby-blue); }
+
+/* HERO */
+#hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; text-align: center; padding: 2rem; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 25% 50%, rgba(42,74,127,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse at 75% 20%, rgba(74,122,181,0.08) 0%, transparent 50%);
+}
+.slideshow-bg { position: absolute; inset: 0; z-index: -1; }
+.slideshow-bg .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 2.5s ease; }
+.slideshow-bg .slide.active { opacity: 0.22; }
+.hero-upload-hint {
+  position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
+  font-size: 0.65rem; color: rgba(168,197,232,0.35); letter-spacing: 0.12em;
+  font-family: "Cinzel", serif; z-index: 10; white-space: nowrap; pointer-events: none;
+}
+.anniversary-banner { display: none; flex-direction: column; align-items: center; gap: 0.4rem; margin-bottom: 2rem; }
+.anniversary-banner.show { display: flex; animation: fadeUp 1s ease forwards; }
+.anni-label { font-family: "Cinzel", serif; font-size: 0.65rem; letter-spacing: 0.35em; color: var(--gold); }
+.anni-number { font-family: "Petit Formal Script", cursive; font-size: clamp(1.8rem,5vw,3.2rem); color: var(--gold-light); text-shadow: 0 0 30px rgba(232,204,122,0.45); }
+.hero-title { font-family: "Petit Formal Script", cursive; font-size: clamp(2.8rem,9vw,6.5rem); color: var(--baby-blue); line-height: 1.15; text-shadow: 0 0 60px rgba(168,197,232,0.35); margin-bottom: 1rem; position: relative; z-index: 2; }
+.hero-sub { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(0.85rem,2vw,1.1rem); color: var(--periwinkle); letter-spacing: 0.12em; margin-bottom: 3rem; position: relative; z-index: 2; }
+.hero-bg-upload-btn {
+  position: relative; z-index: 10;
+  padding: 10px 28px; background: transparent;
+  border: 1px dashed rgba(74,122,181,0.4); color: rgba(168,197,232,0.55);
+  font-family: "Cinzel", serif; font-size: 0.6rem; letter-spacing: 0.18em;
+  cursor: pointer; transition: all 0.3s; border-radius: 2px;
+}
+.hero-bg-upload-btn:hover { border-color: var(--cornflower); color: var(--baby-blue); }
+
+/* SECTION COMMON */
+.section-label { font-family: "Cinzel", serif; font-size: 0.6rem; letter-spacing: 0.4em; color: var(--gold); text-align: center; margin-bottom: 2.5rem; opacity: 0.75; }
+.section-title { font-family: "Petit Formal Script", cursive; font-size: clamp(2rem,5vw,3.5rem); color: var(--baby-blue); text-align: center; margin-bottom: 0.5rem; text-shadow: 0 0 25px rgba(168,197,232,0.25); }
+.divider { display:flex; align-items:center; justify-content:center; gap:1rem; padding: 2.5rem 2rem; opacity: 0.35; }
+.divider-line { flex:1; max-width:180px; height:1px; }
+.divider-line.l { background: linear-gradient(to right, transparent, var(--cornflower)); }
+.divider-line.r { background: linear-gradient(to left, transparent, var(--cornflower)); }
+
+/* LETTER */
+#letter { padding: 7rem 2rem; max-width: 780px; margin: 0 auto; }
+.letter-outer {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(8,18,35,0.97) 0%, rgba(5,12,24,0.99) 100%);
+  border: 1px solid rgba(74,122,181,0.18);
+  border-top: 2px solid rgba(201,168,76,0.35);
+  padding: 4.5rem 4rem;
+  box-shadow: 0 0 80px rgba(5,13,26,0.9), 0 0 30px rgba(42,74,127,0.08) inset;
+  overflow: hidden;
+}
+.letter-outer::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5; pointer-events: none;
+}
+.letter-flowers { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent); }
+.letter-corner { position: absolute; font-size: 1.8rem; opacity: 0.3; }
+.letter-corner.tl { top: 16px; left: 20px; transform: rotate(-15deg); }
+.letter-corner.tr { top: 16px; right: 20px; transform: rotate(15deg); }
+.letter-date { font-family: "IM Fell English", serif; font-style: italic; font-size: 0.82rem; color: var(--gold); opacity: 0.75; margin-bottom: 2.5rem; letter-spacing: 0.06em; }
+.letter-body { font-family: "Cormorant Garamond", serif; font-size: clamp(1rem,2vw,1.18rem); line-height: 2.1; color: var(--white-soft); font-weight: 300; position: relative; z-index: 1; }
+.letter-body p { margin-bottom: 1.6rem; }
+.letter-sign { margin-top: 3rem; font-family: "Petit Formal Script", cursive; font-size: 2.2rem; color: var(--baby-blue); text-align: right; text-shadow: 0 0 20px rgba(168,197,232,0.3); }
+
+/* STORY */
+#story { padding: 6rem 2rem; max-width: 920px; margin: 0 auto; }
+.timeline { position: relative; margin-top: 4rem; }
+.timeline::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--cornflower) 20%, var(--dusty-blue) 80%, transparent);
+  transform: translateX(-50%);
+}
+.timeline-item { display: flex; justify-content: flex-end; padding-right: calc(50% + 36px); margin-bottom: 4.5rem; position: relative; opacity: 0; transform: translateX(-25px); transition: all 0.75s ease; }
+.timeline-item.right { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 36px); transform: translateX(25px); }
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+.timeline-dot { position: absolute; left: 50%; top: 22px; width: 11px; height: 11px; border-radius: 50%; background: var(--cornflower); transform: translateX(-50%); box-shadow: 0 0 14px rgba(74,122,181,0.55); }
+.timeline-content { background: rgba(8,18,35,0.75); border: 1px solid rgba(74,122,181,0.18); padding: 1.6rem 2rem; max-width: 360px; backdrop-filter: blur(6px); }
+.timeline-date { font-family: "Cinzel", serif; font-size: 0.58rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 0.5rem; }
+.timeline-title { font-family: "IM Fell English", serif; font-size: 1.05rem; color: var(--baby-blue); margin-bottom: 0.6rem; }
+.timeline-text { font-size: 0.88rem; line-height: 1.75; color: rgba(240,236,228,0.72); }
+.timeline-photo-btn {
+  display: inline-block; margin-top: 1rem; padding: 6px 14px;
+  background: transparent; border: 1px solid rgba(74,122,181,0.4);
+  color: var(--periwinkle); font-family: "Cinzel", serif; font-size: 0.55rem;
+  letter-spacing: 0.15em; cursor: pointer; transition: all 0.3s;
+}
+.timeline-photo-btn:hover { background: rgba(74,122,181,0.15); border-color: var(--cornflower); color: var(--baby-blue); }
+
+/* DAY GALLERY MODAL */
+.day-modal {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(5,13,26,0.97); backdrop-filter: blur(10px);
+  display: none; flex-direction: column; align-items: center;
+  overflow-y: auto; padding: 3rem 1.5rem 5rem;
+}
+.day-modal.open { display: flex; }
+.day-modal-header { text-align: center; margin-bottom: 2.5rem; }
+.day-modal-date { font-family: "Cinzel", serif; font-size: 0.6rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 0.5rem; }
+.day-modal-title { font-family: "Petit Formal Script", cursive; font-size: 2.5rem; color: var(--baby-blue); }
+.day-modal-sub { font-family: "IM Fell English", serif; font-style: italic; font-size: 0.85rem; color: var(--periwinkle); margin-top: 0.5rem; opacity: 0.7; }
+.day-modal-upload {
+  border: 1px dashed rgba(74,122,181,0.4); padding: 2rem 3rem; text-align: center;
+  cursor: pointer; transition: all 0.3s; background: rgba(10,22,40,0.5); margin-bottom: 2rem; width: 100%; max-width: 600px;
+}
+.day-modal-upload:hover { border-color: var(--cornflower); }
+.day-modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; width: 100%; max-width: 900px; }
+.day-modal-close {
+  position: fixed; top: 20px; right: 20px;
+  background: rgba(5,13,26,0.9); border: 1px solid rgba(74,122,181,0.3);
+  color: var(--baby-blue); width: 38px; height: 38px; cursor: pointer;
+  font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  z-index: 900; transition: all 0.2s;
+}
+.day-modal-close:hover { background: var(--cornflower); border-color: var(--cornflower); }
+
+/* POEMS */
+#poems { padding: 6rem 2rem; max-width: 880px; margin: 0 auto; }
+.poems-grid { margin-top: 3rem; display: grid; gap: 3rem; }
+.poem-card {
+  background: linear-gradient(135deg, rgba(8,18,35,0.92), rgba(5,12,24,0.96));
+  border: 1px solid rgba(74,122,181,0.13); border-left: 2px solid var(--cornflower);
+  padding: 3.5rem 3rem; position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(28px); transition: all 0.75s ease;
+}
+.poem-card.visible { opacity: 1; transform: translateY(0); }
+.poem-card::before {
+  content: "\201C"; position: absolute; top: -30px; left: 16px;
+  font-family: "Cormorant Garamond", serif; font-size: 9rem;
+  color: rgba(74,122,181,0.07); line-height: 1; pointer-events: none;
+}
+.poem-card.featured { border-left-color: var(--gold); border-top: 1px solid rgba(201,168,76,0.25); }
+.poem-card.featured::after {
+  content: "his favourite"; position: absolute; top: 18px; right: 18px;
+  font-family: "IM Fell English", serif; font-style: italic;
+  font-size: 0.68rem; color: var(--gold); opacity: 0.65; letter-spacing: 0.08em;
+}
+.poem-title { font-family: "IM Fell English", serif; font-size: clamp(1.15rem,2.5vw,1.7rem); color: var(--baby-blue); margin-bottom: 2rem; }
+.poem-body { font-family: "Cormorant Garamond", serif; font-size: clamp(0.92rem,1.7vw,1.08rem); line-height: 2.05; color: rgba(240,236,228,0.83); font-weight: 300; white-space: pre-line; }
+.poem-footer { margin-top: 2rem; font-family: "Petit Formal Script", cursive; font-size: 1.05rem; color: var(--periwinkle); text-align: right; opacity: 0.65; }
+
+/* GALLERY */
+#memories { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+.gallery-upload-zone {
+  border: 1px dashed rgba(74,122,181,0.38); padding: 3rem; text-align: center;
+  cursor: pointer; transition: all 0.3s; background: rgba(8,18,35,0.55); margin-bottom: 1.5rem;
+}
+.gallery-upload-zone:hover, .gallery-upload-zone.drag-over { border-color: var(--cornflower); background: rgba(74,122,181,0.05); }
+.upload-icon { font-size: 1.8rem; margin-bottom: 0.8rem; opacity: 0.55; }
+.upload-text { font-family: "Cinzel", serif; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--periwinkle); margin-bottom: 0.4rem; }
+.upload-sub { font-size: 0.78rem; color: rgba(168,197,232,0.38); font-style: italic; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 7px; }
+.gallery-item { position: relative; aspect-ratio: 1; overflow: hidden; background: rgba(8,18,35,0.5); cursor: pointer; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s, filter 0.5s; filter: saturate(0.8) brightness(0.88); }
+.gallery-item:hover img { transform: scale(1.06); filter: saturate(1.05) brightness(1); }
+.gallery-item .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,13,26,0.82), transparent); opacity: 0; transition: 0.3s; display: flex; align-items: flex-end; justify-content: center; padding: 0.8rem; gap: 0.5rem; }
+.gallery-item:hover .overlay { opacity: 1; }
+.g-btn { padding: 5px 12px; font-size: 0.6rem; font-family: "Cinzel", serif; letter-spacing: 0.1em; border: 1px solid rgba(168,197,232,0.45); background: rgba(5,13,26,0.85); color: var(--baby-blue); cursor: pointer; transition: 0.2s; }
+.g-btn:hover { background: var(--cornflower); border-color: var(--cornflower); }
+.gif-badge { position: absolute; top: 5px; right: 5px; background: rgba(74,122,181,0.82); color: white; font-size: 0.5rem; font-family: "Cinzel", serif; padding: 2px 5px; }
+.gallery-count { font-family: "Cinzel", serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--periwinkle); text-align: center; margin-top: 1.5rem; opacity: 0.55; }
+
+/* LIGHTBOX */
+.lightbox { position: fixed; inset: 0; z-index: 990; background: rgba(5,13,26,0.97); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 78vh; object-fit: contain; border: 1px solid rgba(74,122,181,0.25); }
+.lb-close { position: absolute; top: 18px; right: 18px; background: rgba(5,13,26,0.9); border: 1px solid rgba(168,197,232,0.28); color: var(--baby-blue); width: 36px; height: 36px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; z-index: 995; }
+.lb-close:hover { background: var(--cornflower); }
+.lb-download { padding: 9px 28px; background: transparent; border: 1px solid var(--cornflower); color: var(--baby-blue); font-family: "Cinzel", serif; font-size: 0.65rem; letter-spacing: 0.2em; cursor: pointer; transition: 0.3s; }
+.lb-download:hover { background: var(--cornflower); }
+
+/* VIDEOS */
+#videos { padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; }
+.video-upload-zone { border: 1px dashed rgba(74,122,181,0.38); padding: 2.5rem; text-align: center; cursor: pointer; transition: all 0.3s; background: rgba(8,18,35,0.55); margin-bottom: 1.5rem; }
+.video-upload-zone:hover { border-color: var(--cornflower); }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 1.2rem; }
+.video-item { background: rgba(8,18,35,0.75); border: 1px solid rgba(74,122,181,0.18); overflow: hidden; }
+.video-item video { width: 100%; max-height: 190px; object-fit: cover; display: block; }
+.video-footer { padding: 0.7rem 1rem; display: flex; align-items: center; justify-content: space-between; }
+.video-name { font-size: 0.72rem; color: var(--periwinkle); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
+.v-dl-btn { padding: 5px 12px; background: transparent; border: 1px solid rgba(74,122,181,0.38); color: var(--baby-blue); font-family: "Cinzel", serif; font-size: 0.58rem; letter-spacing: 0.1em; cursor: pointer; transition: 0.2s; }
+.v-dl-btn:hover { background: var(--cornflower); border-color: var(--cornflower); }
+
+/* MUSIC */
+#music { padding: 6rem 2rem; max-width: 780px; margin: 0 auto; }
+.music-intro { font-family: "IM Fell English", serif; font-style: italic; text-align: center; color: var(--periwinkle); font-size: 1rem; margin-bottom: 3rem; line-height: 1.85; opacity: 0.78; }
+.song-list { display: flex; flex-direction: column; gap: 2px; }
+.song-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.5rem; background: rgba(8,18,35,0.72);
+  border: 1px solid rgba(74,122,181,0.12); cursor: pointer;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.song-item::before { content:""; position:absolute; left:0;top:0;bottom:0; width:0; background:rgba(74,122,181,0.09); transition:width 0.4s; }
+.song-item:hover::before, .song-item.playing::before { width: 100%; }
+.song-item.playing { border-color: rgba(201,168,76,0.4); }
+.song-item.special-song { border-left: 2px solid var(--gold); }
+.song-num { font-family: "Cinzel", serif; font-size: 0.62rem; color: var(--dusty-blue); width: 22px; flex-shrink: 0; }
+.song-item.playing .song-num { color: var(--gold); }
+.song-note-icon { font-size: 0.9rem; opacity: 0.6; flex-shrink: 0; }
+.song-info { flex: 1; position: relative; z-index: 1; }
+.song-title-text { font-family: "Cormorant Garamond", serif; font-size: 1rem; color: var(--white-soft); display: block; }
+.song-artist-text { font-family: "IM Fell English", serif; font-style: italic; font-size: 0.75rem; color: var(--periwinkle); opacity: 0.65; }
+.song-note-text { font-size: 0.68rem; color: var(--gold); font-style: italic; opacity: 0.75; text-align: right; line-height: 1.3; max-width: 140px; }
+
+/* AUDIO PLAYER */
+.audio-player-bar {
+  margin-top: 1.5rem; background: rgba(8,18,35,0.92);
+  border: 1px solid rgba(74,122,181,0.2); border-top: 2px solid var(--cornflower);
+  padding: 1.2rem 1.5rem; display: none;
+}
+.audio-player-bar.active { display: block; }
+.player-song-name { font-family: "IM Fell English", serif; font-style: italic; font-size: 0.85rem; color: var(--baby-blue); margin-bottom: 0.8rem; }
+.player-song-name span { color: var(--white-soft); }
+audio { width: 100%; accent-color: var(--cornflower); }
+audio::-webkit-media-controls-panel { background: rgba(10,22,40,0.9); }
+
+.add-song-zone { margin-top: 2rem; border: 1px dashed rgba(74,122,181,0.28); padding: 1.5rem; }
+.add-zone-label { font-family: "Cinzel", serif; font-size: 0.58rem; letter-spacing: 0.25em; color: var(--periwinkle); margin-bottom: 1rem; opacity: 0.6; }
+.add-inputs { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end; }
+.add-input {
+  flex: 1; min-width: 140px; background: transparent;
+  border: none; border-bottom: 1px solid rgba(74,122,181,0.28);
+  color: var(--white-soft); font-family: "Cormorant Garamond", serif;
+  font-size: 0.9rem; padding: 0.4rem 0; outline: none;
+}
+.add-input::placeholder { color: rgba(168,197,232,0.25); font-style: italic; }
+.add-song-btn { padding: 8px 22px; background: transparent; border: 1px solid var(--cornflower); color: var(--baby-blue); font-family: "Cinzel", serif; font-size: 0.62rem; letter-spacing: 0.18em; cursor: pointer; transition: 0.3s; }
+.add-song-btn:hover { background: var(--cornflower); }
+
+/* ANNIVERSARY SECTION */
+#anniversary { padding: 6rem 2rem; max-width: 780px; margin: 0 auto; display: none; }
+#anniversary.show { display: block; }
+.anni-card {
+  background: linear-gradient(135deg, rgba(8,18,35,0.99), rgba(5,12,24,1));
+  border: 1px solid rgba(201,168,76,0.28); padding: 4.5rem 3.5rem; text-align: center;
+  position: relative; box-shadow: 0 0 100px rgba(201,168,76,0.06);
+}
+.anni-card::before { content:"✦"; position:absolute; top:18px; left:18px; color:var(--gold); opacity:0.35; font-size:1.1rem; }
+.anni-card::after { content:"✦"; position:absolute; bottom:18px; right:18px; color:var(--gold); opacity:0.35; font-size:1.1rem; }
+.anni-top-label { font-family: "Cinzel", serif; font-size: 0.6rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 1.5rem; }
+.anni-big-text { font-family: "Petit Formal Script", cursive; font-size: clamp(2.5rem,7vw,5rem); color: var(--gold-light); text-shadow: 0 0 45px rgba(232,204,122,0.38); margin-bottom: 2rem; line-height: 1.2; }
+.anni-body { font-family: "Cormorant Garamond", serif; font-size: clamp(0.98rem,1.8vw,1.12rem); line-height: 2.1; color: rgba(240,236,228,0.83); font-weight: 300; font-style: italic; }
+
+/* FOOTER */
+footer { padding: 5rem 2rem; text-align: center; border-top: 1px solid rgba(74,122,181,0.1); }
+.footer-text { font-family: "Petit Formal Script", cursive; font-size: 1.6rem; color: var(--baby-blue); opacity: 0.65; margin-bottom: 0.5rem; }
+.footer-sub { font-family: "IM Fell English", serif; font-style: italic; font-size: 0.78rem; color: var(--periwinkle); opacity: 0.35; letter-spacing: 0.1em; }
+
+@media (max-width: 600px) {
+  .timeline::before { left: 18px; }
+  .timeline-item, .timeline-item.right { justify-content: flex-start; padding-left: 46px; padding-right: 0.8rem; }
+  .timeline-dot { left: 18px; }
+  .letter-outer { padding: 2.5rem 1.5rem; }
+  .poem-card { padding: 2.5rem 1.5rem; }
+  .anni-card { padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="petals-container" id="petals"></div>
+
+<div class="anni-toggle" id="anniToggle" onclick="toggleAnniversary()">
+  <div class="toggle-dot"></div>
+  <span id="toggleLabel">Anniversary Mode</span>
+</div>
+
+<!-- OPENING -->
+<div id="opening">
+  <div class="name-reveal">Mehak</div>
+  <div class="open-hint">something is waiting for you</div>
+  <button class="enter-btn" onclick="enterSite()">open with love</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-download" onclick="downloadCurrent()">save this memory</button>
+</div>
+
+<!-- DAY GALLERY MODAL -->
+<div class="day-modal" id="dayModal">
+  <button class="day-modal-close" onclick="closeDayModal()">&#x2715;</button>
+  <div class="day-modal-header">
+    <div class="day-modal-date" id="dayModalDate"></div>
+    <div class="day-modal-title" id="dayModalTitle"></div>
+    <div class="day-modal-sub" id="dayModalSub"></div>
+  </div>
+  <div class="day-modal-upload" id="dayModalUpload" onclick="triggerDayUpload()">
+    <div class="upload-icon">&#x1F338;</div>
+    <div class="upload-text">Drop photos from this day here</div>
+    <div class="upload-sub">or click to select from your device</div>
+  </div>
+  <input type="file" id="day-photo-input" accept="image/*,image/gif" multiple onchange="handleDayPhotos(this)">
+  <div class="day-modal-grid" id="dayModalGrid"></div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="main-site">
+
+<nav id="nav">
+  <a href="#hero" class="nav-link">home</a>
+  <a href="#letter" class="nav-link">letter</a>
+  <a href="#story" class="nav-link">our story</a>
+  <a href="#poems" class="nav-link">poems</a>
+  <a href="#memories" class="nav-link">memories</a>
+  <a href="#music" class="nav-link">songs</a>
+  <a href="#videos" class="nav-link">videos</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="slideshow-bg" id="slideshowBg"></div>
+  <div class="hero-bg"></div>
+  <div class="anniversary-banner" id="anniBanner">
+    <span class="anni-label">&#x2736; 6 months of us &#x2736;</span>
+    <span class="anni-number">Happy Anniversary, Jaanu</span>
+  </div>
+  <h1 class="hero-title">For Mehak</h1>
+  <p class="hero-sub">a little world built just for you</p>
+  <button class="hero-bg-upload-btn" onclick="document.getElementById('bg-input').click()">&#x2B; add our photos to the background</button>
+  <input type="file" id="bg-input" accept="image/*,image/gif" multiple onchange="addBgPhotos(this)" style="display:none">
+  <div class="hero-upload-hint" id="bgHint">click above or drag photos here to fill the background with our memories</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="section-label">&#x2736; a letter to you &#x2736;</div>
+  <div class="letter-outer">
+    <div class="letter-flowers"></div>
+    <span class="letter-corner tl">&#x1F338;</span>
+    <span class="letter-corner tr">&#x1F338;</span>
+    <div class="letter-date">16th November, our favourite day</div>
+    <div class="letter-body">
+      <p>I know things aren't great between us right now. I know you can't undo what happened and I'm not asking you to. I'm not here to count your mistakes or make you feel small. I've been wrong too. Neither of us is perfect, and that's okay.</p>
+      <p>What I want you to know is this, none of it makes you undeserving of love. Not now, not ever. Don't let that thought settle in you.</p>
+      <p>This isn't a taunt. This isn't me being neutral either. I still love you, fully, and I want you to know that. You don't owe me anything for this. But that doesn't mean I don't deserve to be seen too.</p>
+      <p>This is just me, doing what I always do, making something for you, out of love.</p>
+      <p>So set everything aside for a little while. And explore this tiny world I made, just for you.</p>
+    </div>
+    <div class="letter-sign">always yours, Sweeta &#x1F49C;</div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- OUR STORY -->
+<section id="story">
+  <div class="section-label">&#x2736; how it all began &#x2736;</div>
+  <h2 class="section-title">Our Story</h2>
+  <div class="timeline" id="timeline">
+
+    <div class="timeline-item" id="t1">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">THE KUKDUKOO EVENT</div>
+        <div class="timeline-title">The corridor I walked into</div>
+        <div class="timeline-text">I was passing through a corridor. I saw a friend sitting in a room full of strangers, barely managing. Something told me to walk in and commit. I shared things I rarely talk about. And there you were, sitting quietly at the back. I looked into your eyes and saw something, a light, an emotion, a kind of sympathy that made me stop. That was the first time I saw you.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('kukdukoo', 'The Kukdukoo Event', 'the day I first saw you')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item right" id="t2">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">AFTER THE EVENT</div>
+        <div class="timeline-title">Cat memes and overexplanations</div>
+        <div class="timeline-text">I started sending you cat memes. A lot of them. And whenever a romantic one would slip in, I'd immediately overexplain myself. You thought I was pretending to be good. You actually told me that later. Because nobody is that good, you said. I was just being me.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('early-days', 'Early Days', 'cat memes and all')">open our photos from this time</button>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="t3">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">2 AUGUST</div>
+        <div class="timeline-title">Gurudwara and a stumble into me</div>
+        <div class="timeline-text">We went to the gurudwara with everyone. You love that place. And when you got up after the prayer, you fell right into me. I remember that so clearly. That evening you sent me a reel with questions you said I was now eligible for. I replied with eleven points and a whole paragraph. You said, "you did ChatGPT, right?" I felt a little sad. Then I showed you the books. Then you said, soooooo sweet of youuuu.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('aug2', '2 August', 'gurudwara and that stumble')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item right" id="t4">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">30 SEPTEMBER</div>
+        <div class="timeline-title">Your birthday</div>
+        <div class="timeline-text">I wrote you a letter by hand on paper I dipped in coffee and dried myself. I bought you Funflips and Frooti. A book. Jhumke. A bag. And a bracelet I made through the night, four to five hours of it. Aditi helped me plan the surprise. You were changing metros at Hauz Khas, I was already there waiting. You got very happy. That made everything worth it.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('sep30', '30 September', 'your birthday')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="t5">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">4 OCTOBER</div>
+        <div class="timeline-title">Your white pajama and the mud</div>
+        <div class="timeline-text">We went out with Aditi. You fell and your white pajama got dirty. I just crouched down without thinking and started cleaning your feet and your clothes. I don't know why I did it so instinctively. It was a sweet moment for me.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('oct4', '4 October', 'Aditi, you and me')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item right" id="t6">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">14 OCTOBER</div>
+        <div class="timeline-title">Gulab jamun, a park, and you</div>
+        <div class="timeline-text">I made gulab jamun for you. You brought me five or six handmade bracelets. We went to a park. Just the two of us. It was our first time alone together and it felt like something was already being written between us.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('oct14', '14 October', 'our first solo date')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="t7">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">5 NOVEMBER</div>
+        <div class="timeline-title">The Four Letters covered in flowers</div>
+        <div class="timeline-text">You, me, Aditi and your brother. I was meeting him for the first time. We were still just friends then. I had written four poems for you by now, on paper I had designed with blue flowers on the envelopes, all in my own handwriting. Eleven days later everything would change.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('nov5', '5 November', 'all four of us')">open our photos from this day</button>
+      </div>
+    </div>
+
+    <div class="timeline-item right" id="t8">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">16 NOVEMBER</div>
+        <div class="timeline-title">The Day We Confessed</div>
+        <div class="timeline-text">We were on chat talking about your family. Things got emotional. I said I love you. I knew it was real, but part of me was still braced for anything. And then you said it back. I love you too Siddharth. I love you so much. I love you. I cried after. It was the most real thing I had ever heard.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('nov16', '16 November', 'the night everything became real')">open our photos from this time</button>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="t9">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">31 DEC TO 2 FEBRUARY</div>
+        <div class="timeline-title">The scarf made out of LOVE</div>
+        <div class="timeline-text">I taught myself crochet. I went to the park every night, 7pm to 10pm, in the fog, and made the Mikasa scarf for you. When it got ruined on day 20, I started again from scratch with only one day left. I crocheted 15 hours straight under a blanket. I finished it. On 2 February at Bangla Sahib Gurudwara, I gave it to you. You had written me a letter too.</div>
+        <button class="timeline-photo-btn" onclick="openDayModal('feb2', '2 February', 'Bangla Sahib and the scarf')">open our photos from this day</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- POEMS -->
+<section id="poems">
+  <div class="section-label">&#x2736; words I wrote for you &#x2736;</div>
+  <h2 class="section-title">LOVE CARVED INTO LETTERS</h2>
+  <div class="poems-grid">
+
+    <div class="poem-card featured" id="pc1">
+      <div class="poem-title">The Reverent Ruin of Speech</div>
+      <div class="poem-body">I have exhausted every syllable of affection,
+and still, the truth of what I feel
+for her remains unsaid
+a trembling silence beneath the
+architecture of words.
+
+Each utterance of beautiful feels blasphemous now,
+too fragile to bear the weight of what she is.
+Her eyes eclipse metaphors, her presence dismantles poetry,
+and I am left impoverished before
+the immensity of her being.
+
+There comes a point where language fractures,
+where the heart outgrows vocabulary,
+and devotion turns into a quiet ache unnamed.
+
+Perhaps love was never meant to be spoken
+only endured,
+like a sacred burden folded within the soul,
+too luminous, too devastating
+for the confines of speech.
+
+And so I carry it
+a love too vast for breath, too silent for life,
+blooming like sorrow beneath my ribs.
+If death should find me before she ever knows,
+let it be known
+I did not die of time or pain,
+but of the weight of an unsaid love
+that language could never hold.</div>
+      <div class="poem-footer">tera Sweeta</div>
+    </div>
+
+    <div class="poem-card" id="pc2">
+      <div class="poem-title">If I Were a Poet</div>
+      <div class="poem-body">If I were a poet, I would say
+You are as beautiful as the moon,
+But even the moon would hide away,
+Ashamed it doesn't glow like you do.
+
+Your smile, it's that quiet kind of magic,
+That turns moments into memories too soon;
+And your eyes, oh, they hold galaxies,
+Every glance a gentle monsoon.
+
+Your eyebrows curve like poetry itself,
+Each arch a verse the sky would envy;
+And when you laugh, even silence waits,
+Just to listen, just to be worthy.
+
+If I were a poet, I'd spend forever
+Searching for words that could ever define
+How someone could look like sunrise and starlight,
+All at once, and still call it "just being fine."</div>
+      <div class="poem-footer">tera sehra kehta</div>
+    </div>
+
+    <div class="poem-card" id="pc3">
+      <div class="poem-title">Your Eyes, My Quiet Ruin</div>
+      <div class="poem-body">You know, life once felt dim not dark,
+just softly muted, as if the world had forgotten how to glow.
+And then you came along not as a storm
+tearing through the silence,
+but as sunlight gently finding its way through clouds
+that never believed they'd part again.
+You didn't just brighten my days
+you became them.
+
+There's something about you that language can never quite hold.
+Your eyes, they aren't merely beautiful, they're bewitching.
+Every time I meet their gaze, I forget the rhythm of breathing.
+They carry a depth I could drown in willingly,
+a serenity I could lose myself in forever.
+
+And yet, it aches, softly, beautifully.
+Because my admiration for you runs so deep
+that it sometimes spills out as tears before I even realise.
+You are beautiful not simply in appearance,
+but in essence, in the way your soul radiates warmth and quiet light.
+It almost feels unfair that someone like you exists in the same world as me.
+
+You are the light I never knew I needed.
+And every time you smile, I'm reminded why I call you mine
+because in every possible way,
+you are the most beautiful part of my world.</div>
+      <div class="poem-footer">Esto es para ti, mi preciosa senorita.</div>
+    </div>
+
+    <div class="poem-card" id="pc4">
+      <div class="poem-title">Would It Even Make a Difference?</div>
+      <div class="poem-body">If you were to fade, the world itself would lose its pulse.
+The sun would still rise, yes, but not for me.
+Its light would fall upon the earth,
+yet my eyes, stripped of your reflection,
+would no longer remember how to see.
+
+The skies would still be blue, but I would no longer notice.
+The wind would still whisper,
+but every sound would arrive hollow
+like echoes searching for a heart that no longer answers.
+
+If you were gone, my world would not end with thunder
+it would quietly dissolve.
+My words would crumble into dust,
+my voice would become a ruin of unspoken things,
+and the rhythm of existence itself
+would grow hesitant, unsure, incomplete.
+
+For it was never the world that gave me meaning
+it was you.
+And without you, even eternity would feel brief,
+and every dawn would be a betrayal of what once was light.
+
+So yes, it would make a difference,
+so immense that language itself would fail to measure it.
+
+Should the world ever be robbed of thee,
+the heavens may still bear their light,
+yet mine eyes would know no dawn;
+for where thou ceasest to exist,
+my very soul forgets to be.</div>
+      <div class="poem-footer">tera Sweeta</div>
+    </div>
+
+    <div class="poem-card" id="pc5">
+      <div class="poem-title">Eternal, Until It Isn't</div>
+      <div class="poem-body">We are carved in symmetry,
+two souls inhaling the same breath of thought,
+two hearts finding rhythm
+in the quiet between our words.
+
+She thinks, and I speak.
+I dream, and she remembers.
+It isn't magic
+it is recognition,
+the universe smiling softly, "Ah, there you are."
+
+She looks at me with that tender defiance
+only she can wear it so beautifully, and says,
+"We complete each other."
+And for that breathless instant, I know
+we are the very architecture of creation.
+
+But love, in its exquisite cruelty, teaches eternity
+only to remind us that forever is a fragile word.
+
+You are not a chapter in my story
+you are the ink itself.
+And if you were ever to fade,
+every poem, every heartbeat
+would unravel into silence.
+
+Because it is never that I love you
+it is that I am you.
+And without you, I would not die
+I would simply stop existing.</div>
+      <div class="poem-footer">tera Sweeta</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <div class="section-label">&#x2736; our memories &#x2736;</div>
+  <h2 class="section-title">The Days We Lived</h2>
+  <div class="gallery-upload-zone" id="galleryZone" onclick="document.getElementById('photo-input').click()">
+    <div class="upload-icon">&#x1F338;</div>
+    <div class="upload-text">Drop all your memories here at once</div>
+    <div class="upload-sub">drag an entire folder, drop multiple photos and GIFs together</div>
+  </div>
+  <input type="file" id="photo-input" accept="image/*,image/gif" multiple onchange="handlePhotoUpload(this)">
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="gallery-count" id="galleryCount"></div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-label">&#x2736; our moments in motion &#x2736;</div>
+  <h2 class="section-title">Videos</h2>
+  <div class="video-upload-zone" id="videoZone" onclick="document.getElementById('video-input').click()">
+    <div class="upload-icon">&#x1F39E;&#xFE0F;</div>
+    <div class="upload-text">Add your videos</div>
+    <div class="upload-sub">drop multiple at once</div>
+  </div>
+  <input type="file" id="video-input" accept="video/*" multiple onchange="handleVideoUpload(this)">
+  <div class="video-grid" id="videoGrid"></div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="section-label">&#x2736; songs that are ours &#x2736;</div>
+  <h2 class="section-title">For Your Ears</h2>
+  <p class="music-intro">songs that carry pieces of us in every note</p>
+  <div class="song-list" id="songList"></div>
+  <div class="audio-player-bar" id="audioBar">
+    <div class="player-song-name">now playing &nbsp; <span id="nowPlayingName"></span></div>
+    <audio id="audioPlayer" controls></audio>
+  </div>
+  <div class="add-song-zone">
+    <div class="add-zone-label">&#x2736; add more songs &#x2736;</div>
+    <div class="add-inputs">
+      <input type="text" class="add-input" id="newTitle" placeholder="song name">
+      <input type="text" class="add-input" id="newArtist" placeholder="artist">
+      <input type="text" class="add-input" id="newNote" placeholder="why this song">
+      <input type="file" id="newFile" accept="audio/*" style="display:none" onchange="addSongFromFile(this)">
+      <button class="add-song-btn" onclick="document.getElementById('newFile').click()">choose mp3</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line l"></div><span style="color:var(--cornflower);font-size:0.8rem;opacity:0.7">&#x1F338;</span><div class="divider-line r"></div></div>
+
+<!-- ANNIVERSARY -->
+<section id="anniversary">
+  <div class="section-label">&#x2736; today is special &#x2736;</div>
+  <div class="anni-card">
+    <div class="anni-top-label">16 November &#x2736; 6 months</div>
+    <div class="anni-big-text">Happy Anniversary<br>Jaanu</div>
+    <div class="anni-body">
+      From a quiet friendship born on February 2nd.<br>
+      To the late-night talks, the fights, the care, and the deep affection.<br>
+     That became our reality on November 16th.<br>
+      Six months of being partners, of learning each other.<br>
+      of choosing each other every single day..<br>
+      This is what six months looks like when it is real."<br><br>
+      And it has always been real, Mehak..<br>
+     I love you. Still. Always. Happy 6 months..<br><br>
+      I love you jaanu,I love you babu, I love you Sweetaaa
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">from your Sweeta, with love &#x1F49C;</div>
+  <div class="footer-sub">this little world was made just for you, Mehak. always.</div>
+</footer>
+
+</div>
+
+<script>
+const EMBEDDED_SONGS = [
+  { title: "Aaya Tere Dar Pe Deewana", artist: "Lata Mangeshkar", note: "the song she played thinking of me", special: true, src: "https://res.cloudinary.com/dwet7msqp/video/upload/Mehak/Lyrical_Aaya_Tere_Dar_Par_Song_with_Lyrics_Veer_Zaara_Shah_Rukh_Khan_Preity_Zinta_Javed_Akhtar_1_bszwgd.mp3" },
+  { title: "Kal Chaudhvin Ki Raat Thi", artist: "Jagjit Singh", note: "", special: false, src: "https://res.cloudinary.com/dwet7msqp/video/upload/Mehak/Kal_Chaudhvin_Ki_Raat_Thi_with_lyrics_kueasj.mp3" },
+  { title: "Koi Fariyad", artist: "Jagjit Singh", note: "ours", special: true, src: "https://res.cloudinary.com/dwet7msqp/video/upload/Mehak/Official__Koi_Fariyaad_Full_Video_Song_-_Jagjit_Singh___Tum_Bin___Nikhil_Vinay___Priyanshu_8MN2bxMiB9A_chkxen.mp3" },
+  { title: "Main Jo Shayar Kabhi Hota", artist: "Mehdi Hassan", note: "for those quiet evenings", special: false, src: "https://res.cloudinary.com/dwet7msqp/video/upload/Mehak/Main_jo_shayer_kabhi_hota_Mehdi_Hassan_db9Rc9ciOwk_ncu4uj.mp3" },
+  { title: "Abhi Na Jao Chhodh Kar", artist: "Mohd Rafi & Asha Bhosle", note: "", special: false, src: "https://res.cloudinary.com/dwet7msqp/video/upload/Mehak/Abhi_Na_Jaao_Chhod_Kar_Dev_Anand_Sadhana_Mohd_Rafi_Asha_Bhosle_Hum_Dono__1961___1_.mp3" },
+];
+
+
+// STATE
+let anniversaryMode = true;
+let uploadedPhotos = [];
+let bgPhotos = [];
+let bgSlideIndex = 0;
+let bgInterval = null;
+let currentLbIndex = 0;
+let activeDayKey = null;
+let dayPhotos = {};
+let extraSongs = [];
+const audioEl = document.getElementById("audioPlayer");
+
+// STARS
+function createStars() {
+  const c = document.getElementById("stars");
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const sz = Math.random() * 2 + 0.8;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*5}s`;
+    c.appendChild(s);
+  }
+}
+
+// PETALS
+function createPetals() {
+  const c = document.getElementById("petals");
+  const syms = ["\u2726","\u00b7","\u00b0","\u2738","\u273f"];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.textContent = syms[Math.floor(Math.random()*syms.length)];
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${Math.random()*9+7}s;animation-delay:${Math.random()*12}s;font-size:${Math.random()*0.7+0.5}rem;color:rgba(168,197,232,${Math.random()*0.4+0.15})`;
+    c.appendChild(p);
+  }
+}
+
+// ENTER
+function enterSite() {
+  document.getElementById("opening").classList.add("hidden");
+  const main = document.getElementById("main-site");
+  const nav = document.getElementById("nav");
+  setTimeout(() => { main.classList.add("visible"); nav.classList.add("visible"); }, 500);
+  if (anniversaryMode) {
+    setTimeout(() => playSong(3), 1800); // Aaya Tere Dar
+  }
+}
+
+// ANNIVERSARY TOGGLE
+function toggleAnniversary() {
+  anniversaryMode = !anniversaryMode;
+  const tog = document.getElementById("anniToggle");
+  tog.classList.toggle("off", !anniversaryMode);
+  document.getElementById("anniBanner").classList.toggle("show", anniversaryMode);
+  document.getElementById("anniversary").classList.toggle("show", anniversaryMode);
+  if (anniversaryMode && !audioEl.src) playSong(3);
+}
+
+// INIT
+function init() {
+  if (anniversaryMode) {
+    document.getElementById("anniBanner").classList.add("show");
+    document.getElementById("anniversary").classList.add("show");
+  }
+  renderSongs();
+  createStars();
+  createPetals();
+  initScrollObserver();
+  initDragDrops();
+}
+
+// BG SLIDESHOW
+function addBgPhotos(input) {
+  const files = Array.from(input.files);
+  files.forEach(f => {
+    const url = URL.createObjectURL(f);
+    bgPhotos.push(url);
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    slide.style.backgroundImage = `url('${url}')`;
+    document.getElementById("slideshowBg").appendChild(slide);
+  });
+  if (bgPhotos.length > 0) {
+    document.getElementById("bgHint").style.display = "none";
+    if (!bgInterval) startSlideshow();
+  }
+}
+
+function startSlideshow() {
+  const slides = () => document.querySelectorAll(".slideshow-bg .slide");
+  if (slides().length) slides()[0].classList.add("active");
+  bgInterval = setInterval(() => {
+    const all = slides();
+    if (!all.length) return;
+    all[bgSlideIndex % all.length].classList.remove("active");
+    bgSlideIndex = (bgSlideIndex + 1) % all.length;
+    all[bgSlideIndex].classList.add("active");
+  }, 4500);
+}
+
+// GALLERY
+function handlePhotoUpload(input) {
+  Array.from(input.files).forEach(f => {
+    const url = URL.createObjectURL(f);
+    uploadedPhotos.push({ url, name: f.name, file: f });
+    renderGalleryItem(url, f.name, uploadedPhotos.length - 1, "galleryGrid");
+  });
+  document.getElementById("galleryCount").textContent = uploadedPhotos.length + " memories";
+}
+
+function renderGalleryItem(url, name, idx, gridId, isDay) {
+  const grid = document.getElementById(gridId);
+  const item = document.createElement("div");
+  item.className = "gallery-item";
+  const isGif = name.toLowerCase().endsWith(".gif");
+  item.innerHTML = `
+    <img src="${url}" alt="memory" loading="lazy">
+    ${isGif ? "<span class=\'gif-badge\'>GIF</span>" : ""}
+    <div class="overlay">
+      <button class="g-btn" onclick="${isDay ? "openDayLb(" + idx + ",\'" + gridId + "\')" : "openLightbox(" + idx + ")"}">view</button>
+      <button class="g-btn" onclick="dlPhoto(\'${url}\',\'${name}\')">save</button>
+    </div>`;
+  grid.appendChild(item);
+}
+
+// LIGHTBOX
+function openLightbox(idx) {
+  currentLbIndex = idx;
+  document.getElementById("lb-img").src = uploadedPhotos[idx].url;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+function downloadCurrent() { dlPhoto(uploadedPhotos[currentLbIndex].url, uploadedPhotos[currentLbIndex].name); }
+function dlPhoto(url, name) { const a = document.createElement("a"); a.href = url; a.download = name; a.click(); }
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target === document.getElementById("lightbox")) closeLightbox(); });
+
+// DAY MODAL
+function openDayModal(key, title, subtitle) {
+  activeDayKey = key;
+  if (!dayPhotos[key]) dayPhotos[key] = [];
+  document.getElementById("dayModalDate").textContent = title.toUpperCase();
+  document.getElementById("dayModalTitle").textContent = title;
+  document.getElementById("dayModalSub").textContent = subtitle;
+  const grid = document.getElementById("dayModalGrid");
+  grid.innerHTML = "";
+  dayPhotos[key].forEach((p, i) => renderDayPhoto(p, i));
+  document.getElementById("dayModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeDayModal() {
+  document.getElementById("dayModal").classList.remove("open");
+  document.body.style.overflow = "";
+  activeDayKey = null;
+}
+function triggerDayUpload() { document.getElementById("day-photo-input").click(); }
+function handleDayPhotos(input) {
+  if (!activeDayKey) return;
+  Array.from(input.files).forEach(f => {
+    const url = URL.createObjectURL(f);
+    dayPhotos[activeDayKey].push({ url, name: f.name });
+    const idx = dayPhotos[activeDayKey].length - 1;
+    renderDayPhoto({ url, name: f.name }, idx);
+  });
+}
+function renderDayPhoto(p, idx) {
+  const grid = document.getElementById("dayModalGrid");
+  const item = document.createElement("div");
+  item.className = "gallery-item";
+  item.innerHTML = `<img src="${p.url}" loading="lazy"><div class="overlay"><button class="g-btn" onclick="dlPhoto(\'${p.url}\',\'${p.name}\')">save</button></div>`;
+  grid.appendChild(item);
+}
+document.getElementById("dayModalUpload").addEventListener("dragover", e => e.preventDefault());
+document.getElementById("dayModalUpload").addEventListener("drop", e => { e.preventDefault(); handleDayPhotos({ files: e.dataTransfer.files }); });
+
+// VIDEOS
+function handleVideoUpload(input) {
+  const grid = document.getElementById("videoGrid");
+  Array.from(input.files).forEach(f => {
+    const url = URL.createObjectURL(f);
+    const item = document.createElement("div");
+    item.className = "video-item";
+    item.innerHTML = `<video src="${url}" controls preload="metadata"></video><div class="video-footer"><span class="video-name">${f.name}</span><button class="v-dl-btn" onclick="dlPhoto(\'${url}\',\'${f.name}\')">download</button></div>`;
+    grid.appendChild(item);
+  });
+}
+
+// SONGS
+function renderSongs() {
+  const list = document.getElementById("songList");
+  list.innerHTML = "";
+  const all = [...EMBEDDED_SONGS, ...extraSongs];
+  all.forEach((s, i) => {
+    const item = document.createElement("div");
+    item.className = "song-item" + (s.special ? " special-song" : "");
+    item.id = "si-" + i;
+    item.onclick = () => playSong(i);
+    item.innerHTML = `
+      <span class="song-num">${String(i+1).padStart(2,"0")}</span>
+      <span class="song-note-icon">&#x266a;</span>
+      <div class="song-info">
+        <span class="song-title-text">${s.title}</span>
+        ${s.artist ? `<span class="song-artist-text">${s.artist}</span>` : ""}
+      </div>
+      ${s.note ? `<span class="song-note-text">${s.note}</span>` : ""}`;
+    list.appendChild(item);
+  });
+}
+
+function playSong(idx) {
+  const all = [...EMBEDDED_SONGS, ...extraSongs];
+  const s = all[idx];
+  document.querySelectorAll(".song-item").forEach(el => el.classList.remove("playing"));
+  const el = document.getElementById("si-" + idx);
+  if (el) el.classList.add("playing");
+  audioEl.src = s.src;
+  audioEl.play().catch(() => {});
+  document.getElementById("nowPlayingName").textContent = s.title;
+  document.getElementById("audioBar").classList.add("active");
+}
+
+function addSongFromFile(input) {
+  const f = input.files[0];
+  if (!f) return;
+  const title = document.getElementById("newTitle").value || f.name.replace(".mp3","");
+  const artist = document.getElementById("newArtist").value;
+  const note = document.getElementById("newNote").value;
+  const url = URL.createObjectURL(f);
+  extraSongs.push({ title, artist, note, special: false, src: url });
+  renderSongs();
+  document.getElementById("newTitle").value = "";
+  document.getElementById("newArtist").value = "";
+  document.getElementById("newNote").value = "";
+}
+
+// SCROLL
+function initScrollObserver() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".timeline-item, .poem-card").forEach(el => obs.observe(el));
+}
+
+// DRAG DROPS
+function initDragDrops() {
+  const galZone = document.getElementById("galleryZone");
+  galZone.addEventListener("dragover", e => { e.preventDefault(); galZone.classList.add("drag-over"); });
+  galZone.addEventListener("dragleave", () => galZone.classList.remove("drag-over"));
+  galZone.addEventListener("drop", e => { e.preventDefault(); galZone.classList.remove("drag-over"); handlePhotoUpload({ files: e.dataTransfer.files }); });
+
+  const vidZone = document.getElementById("videoZone");
+  vidZone.addEventListener("dragover", e => { e.preventDefault(); vidZone.classList.add("drag-over"); });
+  vidZone.addEventListener("dragleave", () => vidZone.classList.remove("drag-over"));
+  vidZone.addEventListener("drop", e => { e.preventDefault(); vidZone.classList.remove("drag-over"); handleVideoUpload({ files: e.dataTransfer.files }); });
+
+  const hero = document.getElementById("hero");
+  hero.addEventListener("dragover", e => e.preventDefault());
+  hero.addEventListener("drop", e => { e.preventDefault(); addBgPhotos({ files: e.dataTransfer.files }); });
+}
+
+init();
+</script>
+</body>
+</html>
